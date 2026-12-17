@@ -23,7 +23,7 @@ import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.Typeface
 
-private const val ACID_PINK = 0xFFFF1A8C.toInt()
+private const val ACID_PINK = 0xFF2F7BFF.toInt()
 private const val BG_DARK = 0xFF101418.toInt()
 private const val GRID = 0x33FFFFFF        // faint white grid
 private const val WHITE_DIM = 0xCCFFFFFF.toInt()

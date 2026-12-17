@@ -203,7 +203,7 @@ class VirtualCameraOpener(
         const val SENSOR_H = 1080
         const val FPS = 30L
         const val FRAME_INTERVAL_MS = 1000L / FPS
-        const val ACID_PINK = 0xFFFF1A8C.toInt()
+        const val ACID_PINK = 0xFF2F7BFF.toInt()
     }
 
     private var surface: Surface? = null

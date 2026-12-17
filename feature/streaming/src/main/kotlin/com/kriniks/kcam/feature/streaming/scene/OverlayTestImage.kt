@@ -5,7 +5,7 @@
  * оверлей реально лёг в кадр (и в превью, и в энкодер). Реальный выбор PNG из файла (SAF) — следующий
  * шаг; здесь самодостаточный битмап.
  *
- * Рисуем на ПРОЗРАЧНОМ полотне 16:9 яркий бренд-бейдж (#FF1A8C) с текстом в левом-верхнем углу и
+ * Рисуем на ПРОЗРАЧНОМ полотне 16:9 яркий бренд-бейдж (#2F7BFF) с текстом в левом-верхнем углу и
  * тонкую рамку по периметру — так оверлей однозначно виден поверх тест-паттерна виртуалки.
  */
 
@@ -19,8 +19,8 @@ import android.graphics.RectF
 
 object OverlayTestImage {
 
-    // Цвет бренда (acid pink) — см. стиль кода в AGENT_GUIDE.
-    private const val BRAND = 0xFFFF1A8C.toInt()
+    // Цвет бренда (cobalt, Grabcast) — см. стиль кода в AGENT_GUIDE.
+    private const val BRAND = 0xFF2F7BFF.toInt()
     private const val W = 1920
     private const val H = 1080
 

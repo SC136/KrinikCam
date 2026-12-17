@@ -25,7 +25,7 @@ object StandbyImage {
 
     private const val W = 1920
     private const val H = 1080
-    private const val BRAND = 0xFFFF1A8C.toInt()  // acid pink — цвет бренда
+    private const val BRAND = 0xFF2F7BFF.toInt()  // cobalt — цвет бренда Grabcast
 
     // «Пожалуйста, подождите» на языках Криника (зеркалит многоязычие Compose-заглушки).
     // Только на языке приложения (EN по умолчанию, RU при русском интерфейсе).
@@ -56,7 +56,7 @@ object StandbyImage {
             textAlign = Paint.Align.CENTER
             setShadowLayer(16f, 0f, 4f, 0xCC000000.toInt())
         }
-        c.drawText("KrinikCam", cx, H * 0.44f, brand)
+        c.drawText("Grabcast", cx, H * 0.44f, brand)
         // Тонкий разделитель под вордмарком.
         val div = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             color = BRAND; alpha = 150

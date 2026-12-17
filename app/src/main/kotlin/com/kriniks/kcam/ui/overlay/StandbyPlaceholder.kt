@@ -62,7 +62,7 @@ fun StandbyPlaceholder(
         ) {
             // Logo
             Text(
-                text = "KrinikCam",
+                text = "Grabcast",
                 color = AcidPink,
                 fontSize = 36.sp,
                 fontWeight = FontWeight.Black,

@@ -18,7 +18,7 @@
  * Эталон (assets/graphics/mockups/network_slate/slate_C.svg), числа для 1920×1080 → доли:
  *   лента           y=812  h=268  → 0.7519 / 0.2481 высоты
  *   градиент        alpha 0 → 0.86 (на 30% высоты ленты) → 0.985 у нижней кромки
- *   брендовая линия h=3   → 0.00278, цвет #FF1A8C alpha 0.92
+ *   брендовая линия h=3   → 0.00278, цвет #2F7BFF alpha 0.92
  *   индикатор       cy=925 r=12, ореол r=23 alpha 0.28
  *   текст 1         48px bold  белый,         baseline y=940
  *   текст 2         33px medium белый a=0.90, baseline y=992
@@ -44,7 +44,7 @@ import android.graphics.Typeface
 
 object NetworkSlateImage {
 
-    private const val BRAND = 0xFFFF1A8C.toInt()  // acid pink — цвет бренда
+    private const val BRAND = 0xFF2F7BFF.toInt()  // cobalt — цвет бренда Grabcast
 
     // Двуязычие зеркалит StandbyImage: пара «англ. / рус.» уже принята Криником и «выглядит хорошо».
     private const val LINE_RU = "Связь восстанавливается"

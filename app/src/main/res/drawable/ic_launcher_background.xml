@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Launcher icon background layer — KrinikCam brand acid pink -->
+<!-- Launcher icon background layer — Grabcast dark slate -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="rectangle">
-    <solid android:color="#FF1A8C" />
+    <solid android:color="#15191E" />
 </shape>

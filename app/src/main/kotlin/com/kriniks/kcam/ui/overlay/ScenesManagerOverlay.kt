@@ -74,11 +74,11 @@ private fun scenesChipColors() = FilterChipDefaults.filterChipColors(
 @Composable
 private fun scenesChipBorder(selected: Boolean) =
     if (selected) null
-    else androidx.compose.foundation.BorderStroke(1.dp, Color(0x33FF1A8C))
+    else androidx.compose.foundation.BorderStroke(1.dp, Color(0x332F7BFF))
 
 private val ScenesAccent = AcidPink
 private val ScenesItemBg = Color(0x66151515)
-private val ScenesActiveBg = Color(0x33FF1A8C)   // активная сцена — лёгкая акцентная подложка
+private val ScenesActiveBg = Color(0x332F7BFF)   // активная сцена — лёгкая акцентная подложка
 
 // bug 78 — FlowRow (перенос чипов целиком на узком диалоге телефона) пока экспериментальный API;
 // та же аннотация стоит в EncoderProfilesOverlay, где FlowRow уже используется.

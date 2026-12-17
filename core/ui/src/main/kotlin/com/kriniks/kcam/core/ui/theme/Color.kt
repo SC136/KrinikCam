@@ -5,16 +5,16 @@ import androidx.compose.ui.graphics.Color
 /**
  * KrinikCam brand colour palette.
  *
- * Brand identity: "acid / hot pink" as primary colour — bold, energetic, streamer aesthetic.
+ * Brand identity: Grabcast cobalt #2F7BFF as primary colour (upstream KrinikCam uses acid pink #FF1A8C).
  * Dark theme is the default — suits streaming environments (dim rooms, stage lighting).
  *
  * Used by: Theme.kt to build Material3 ColorScheme.
  */
 
 // --- Brand ---
-val AcidPink = Color(0xFFFF1A8C)        // Primary brand colour — "кислый розовый"
-val AcidPinkDark = Color(0xFFCC0070)    // Darker variant for pressed/focused states
-val AcidPinkLight = Color(0xFFFF6BBD)   // Lighter variant for containers
+val AcidPink = Color(0xFF2F7BFF)        // Grabcast cobalt; the upstream name stays to keep merges with Krinik small
+val AcidPinkDark = Color(0xFF1F5ECC)    // Darker variant for pressed/focused states
+val AcidPinkLight = Color(0xFF7AAAFF)   // Lighter variant for containers
 
 // --- Dark theme ---
 val DarkBackground = Color(0xFF0D0D0D)  // Near-black — maximises camera preview contrast

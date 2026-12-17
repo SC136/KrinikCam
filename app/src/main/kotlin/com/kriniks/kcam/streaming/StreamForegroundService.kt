@@ -207,8 +207,8 @@ class StreamForegroundService : Service() {
         private const val CHANNEL_ID = "stream_live"
         private const val NOTIFICATION_ID = 1001
         private const val ACTION_STOP = "com.kriniks.kcam.action.STOP_STREAM"
-        // Акцент бренда #FF1A8C (см. AGENT_GUIDE «Стиль кода») — нотификация в цветах приложения.
-        private const val BRAND_PINK = 0xFFFF1A8C.toInt()
+        // Акцент бренда #2F7BFF (см. AGENT_GUIDE «Стиль кода») — нотификация в цветах приложения.
+        private const val BRAND_PINK = 0xFF2F7BFF.toInt()
 
         /** Запустить сервис эфира (идемпотентно: повторный старт лишь обновит нотификацию). */
         fun start(context: Context) {
