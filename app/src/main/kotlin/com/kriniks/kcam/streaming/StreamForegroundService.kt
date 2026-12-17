@@ -160,7 +160,7 @@ class StreamForegroundService : Service() {
             PendingIntent.FLAG_IMMUTABLE,
         )
         return NotificationCompat.Builder(this, CHANNEL_ID)
-            .setSmallIcon(R.mipmap.ic_launcher)
+            .setSmallIcon(R.drawable.ic_stat_grabcast)
             .setContentTitle(getString(R.string.notif_live_title))
             .setContentText(text)
             .setColor(BRAND_PINK)

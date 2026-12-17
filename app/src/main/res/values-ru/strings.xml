@@ -50,7 +50,7 @@
 
     <!-- Stream foreground service notification (bug 36 / plans/10) -->
     <string name="notif_channel_stream">Прямой эфир</string>
-    <string name="notif_live_title">🔴 KrinikCam В ЭФИРЕ</string>
+    <string name="notif_live_title">🔴 Grabcast В ЭФИРЕ</string>
     <string name="notif_live_text">Идёт трансляция — нажмите, чтобы открыть</string>
     <string name="notif_live_stop">Стоп</string>
     <!-- Живучесть эфира, УРОВЕНЬ 1 (idea 43): при погашенном экране нотификация — единственный канал,

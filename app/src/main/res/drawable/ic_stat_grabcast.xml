@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Grabcast notification / status-bar icon: the launcher "G signal" in one colour.
+    Android draws a notification's small icon from its alpha channel only, so the full-colour
+    launcher icon showed up as a plain white disk.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="76"
+    android:viewportHeight="76">
+
+    <!-- Same paths as ic_launcher_foreground.xml, shifted so the mark is centred with about 1dp of padding. -->
+    <group
+        android:translateX="-18"
+        android:translateY="-16">
+
+        <!-- The "G" -->
+        <path
+            android:pathData="M56.7,41.3 A18,18 0 1,0 62,54 H50"
+            android:strokeColor="#FFFFFFFF"
+            android:strokeWidth="8"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+
+        <!-- Airwaves -->
+        <path
+            android:pathData="M70,42 A16,16 0 0,1 70,66 M78,34 A26,26 0 0,1 78,74"
+            android:strokeColor="#FFFFFFFF"
+            android:strokeWidth="6"
+            android:strokeLineCap="round" />
+    </group>
+
+</vector>
