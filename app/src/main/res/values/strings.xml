@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- App display name shown on launcher and in task switcher -->
-    <string name="app_name">KrinikCam</string>
+    <string name="app_name">Grabcast</string>
 
     <!-- ============================================================
          Localization (Idea 14 + plans/13, interview_009 Q2=A): user-facing UI

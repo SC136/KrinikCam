@@ -61,7 +61,7 @@ android {
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.kriniks.kcam"
+        applicationId = "app.grabcast"
         minSdk = 33
         targetSdk = 35
         // versionCode must be >= 1; formula: major*1_000_000 + minor*10_000 + build + 1.

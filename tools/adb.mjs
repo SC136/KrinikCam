@@ -25,7 +25,7 @@ import { fileURLToPath } from 'url'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const ROOT = resolve(__dirname, '..')
-const APP_ID = 'com.kriniks.kcam.debug'
+const APP_ID = 'app.grabcast.debug'
 const MAIN_ACTIVITY = `${APP_ID}/com.kriniks.kcam.MainActivity`
 const DEFAULT_APK = resolve(ROOT, 'app/build/outputs/apk/debug/app-debug.apk')
 // Gitignored folder for transient screenshots — no manual cleanup needed (see .gitignore).

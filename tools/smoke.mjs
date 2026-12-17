@@ -41,7 +41,7 @@ const PIP = has('--pip');
 const DURATION = parseInt(val('--duration', '6'), 10);
 const ROTATION = has('--portrait') ? 90 : parseInt(val('--rotation', '0'), 10);
 
-const PKG = 'com.kriniks.kcam.debug';
+const PKG = 'app.grabcast.debug';
 const REC_DIR = `/sdcard/Android/data/${PKG}/files/rec`;
 
 // ── ADB ───────────────────────────────────────────────────────────────────────

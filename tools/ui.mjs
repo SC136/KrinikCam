@@ -53,8 +53,8 @@ function adb(...args) {
 }
 
 // ── App package + lifecycle helpers (free the USB camera between builds) ──────
-const PKG_DEBUG     = 'com.kriniks.kcam.debug';   // debug build
-const PKG_RELEASE   = 'com.kriniks.kcam';         // release build
+const PKG_DEBUG     = 'app.grabcast.debug';   // debug build
+const PKG_RELEASE   = 'app.grabcast';             // release build
 const MAIN_ACTIVITY = 'com.kriniks.kcam.MainActivity';
 
 /** Resolve a package alias ("debug"/"release"/"both") → list of full package names. */
