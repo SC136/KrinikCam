@@ -27,7 +27,7 @@
     <string name="settings_section_debug">Debug</string>
     <string name="settings_share_log">Share log file</string>
     <string name="settings_share_log_sub">Send today\'s debug log for analysis</string>
-    <string name="settings_share_log_chooser">Share KrinikCam log</string>
+    <string name="settings_share_log_chooser">Share Grabcast log</string>
     <string name="settings_section_about">About</string>
     <string name="settings_about_app_sub">Open-source USB webcam streamer · MIT License</string>
     <string name="settings_author">Author</string>
@@ -157,7 +157,7 @@
     <string name="lang_english">English</string>
     <string name="lang_russian">Русский</string>
     <string name="settings_manual_title">User manual</string>
-    <string name="settings_manual_subtitle">How to use KrinikCam and how it works</string>
+    <string name="settings_manual_subtitle">How to use Grabcast and how it works</string>
     <string name="settings_perm_status">Camera %1$s · Mic %2$s</string>
     <string name="settings_perm_subtitle_granted">%1$s · tap to manage in system settings</string>
     <string name="settings_perm_subtitle_grant">%1$s · tap to grant camera &amp; microphone</string>

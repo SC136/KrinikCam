@@ -40,7 +40,7 @@ object OverlayTestImage {
         canvas.drawRect(20f, 20f, W - 20f, H - 20f, border)
 
         // Текст бейджа — сначала измеряем, чтобы плашка точно села по тексту (не обрезала его).
-        val label = "KrinikCam · overlay"
+        val label = "Grabcast · overlay"
         val text = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             color = Color.WHITE
             textSize = 84f

@@ -21,7 +21,7 @@
     <string name="settings_section_debug">Отладка</string>
     <string name="settings_share_log">Поделиться лог-файлом</string>
     <string name="settings_share_log_sub">Отправить сегодняшний отладочный лог на анализ</string>
-    <string name="settings_share_log_chooser">Поделиться логом KrinikCam</string>
+    <string name="settings_share_log_chooser">Поделиться логом Grabcast</string>
     <string name="settings_section_about">О приложении</string>
     <string name="settings_about_app_sub">Open-source стример USB-вебкамеры · Лицензия MIT</string>
     <string name="settings_author">Автор</string>
@@ -148,7 +148,7 @@
     <string name="lang_english">English</string>
     <string name="lang_russian">Русский</string>
     <string name="settings_manual_title">Руководство пользователя</string>
-    <string name="settings_manual_subtitle">Как пользоваться KrinikCam и как оно устроено</string>
+    <string name="settings_manual_subtitle">Как пользоваться Grabcast и как оно устроено</string>
     <string name="settings_perm_status">Камера %1$s · Микрофон %2$s</string>
     <string name="settings_perm_subtitle_granted">%1$s · нажмите, чтобы открыть настройки системы</string>
     <string name="settings_perm_subtitle_grant">%1$s · нажмите, чтобы выдать доступ к камере и микрофону</string>

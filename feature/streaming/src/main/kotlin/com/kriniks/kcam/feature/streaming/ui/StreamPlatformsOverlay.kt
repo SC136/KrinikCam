@@ -136,7 +136,7 @@ fun StreamPlatformsOverlay(
                     fontSize = 18.sp, fontWeight = FontWeight.Bold)
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(2.dp)) {
                     // Компактные иконки вместо широких кнопок (радикально меньше места — просьба Криника).
-                    IconButton(onClick = { exportLauncher.launch("krinikcam_profiles.json") }, enabled = profiles.isNotEmpty()) {
+                    IconButton(onClick = { exportLauncher.launch("grabcast_profiles.json") }, enabled = profiles.isNotEmpty()) {
                         Icon(Icons.Default.FileUpload, contentDescription = stringResource(R.string.platforms_export), tint = AcidPink)
                     }
                     IconButton(onClick = { importLauncher.launch(arrayOf("application/json", "text/*", "application/octet-stream")) }) {

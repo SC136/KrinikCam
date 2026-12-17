@@ -43,7 +43,7 @@ CMD-receiver + ветку в `ui.mjs cmd`), чтобы в следующий р�
 | `cmd set-transform <id> <scale> <cx> <cy> [alpha] [rotation]` | трансформа слоя: PiP (доля кадра, центр в [0,1]) + поворот СОДЕРЖИМОГО слоя 0/90/180/270 CW (interview_006 Q3) |
 | `cmd select-source front\|rear\|uvc\|virtual\|none\|builtin <id>` | явный выбор источника слоя видео (plan 05 S5); `builtin <cameraId>` — конкретная встроенная камера ОС |
 | `cmd go-live-rtmp <url1[,url2…]>` | старт НАСТОЯЩЕГО RTMP-мультистрима на URL (полигон plans/09) |
-| `cmd photo` | кадр композита в галерею DCIM/KrinikCam (Idea 17) |
+| `cmd photo` | кадр композита в галерею DCIM/Grabcast (Idea 17) |
 | `cmd toggle-layer\|layer-up\|layer-down <id>` | видимость/порядок слоя |
 | `cmd gesture-drag <id> <dCx> <dCy>` · `gesture-scale <id> <factor>` · `gesture-rotate <id> <deg>` | кадр жеста над слоем (тот же путь, что пальцы) |
 | `cmd gesture-pinch in\|out [frac]` · `gesture-twist <deg> [radiusFrac]` (или шорткаты `ui.mjs pinch`/`twist`) | синтетический ДВУХПАЛЬЦЕВЫЙ мультитач в decorView над выбранным слоем (bug 39: frac/radiusFrac работают) |

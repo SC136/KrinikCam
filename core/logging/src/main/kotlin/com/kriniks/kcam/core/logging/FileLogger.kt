@@ -68,7 +68,7 @@ class FileLogger @Inject constructor(
         return Intent(Intent.ACTION_SEND).apply {
             type = "text/plain"
             putExtra(Intent.EXTRA_STREAM, uri)
-            putExtra(Intent.EXTRA_SUBJECT, "KrinikCam log ${dateFormat.format(Date())}")
+            putExtra(Intent.EXTRA_SUBJECT, "Grabcast log ${dateFormat.format(Date())}")
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
     }

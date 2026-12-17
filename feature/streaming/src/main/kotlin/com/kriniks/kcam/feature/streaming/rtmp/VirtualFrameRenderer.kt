@@ -93,7 +93,7 @@ object VirtualFrameRenderer {
         }
         // Поднято ближе к кругу (Bug 11): низ кадра занимает движущийся счётчик из VirtualCameraOpener,
         // поэтому статичную подпись держим выше, чтобы не накладывались.
-        c.drawText("KrinikCam · VIRTUAL CAM · 16:9", cx, cy + r + height * 0.06f, labelPaint)
+        c.drawText("Grabcast · VIRTUAL CAM · 16:9", cx, cy + r + height * 0.06f, labelPaint)
 
         return bmp
     }

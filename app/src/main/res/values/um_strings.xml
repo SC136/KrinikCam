@@ -5,11 +5,11 @@
 <resources>
     <string name="um_screen_title">Manual</string>
     <string name="um_toc">CONTENTS</string>
-    <string name="um_intro">The KrinikCam user manual — how to use the application and how it is built. The section “How it works under the hood” is for the curious.</string>
+    <string name="um_intro">The Grabcast user manual — how to use the application and how it is built. The section “How it works under the hood” is for the curious.</string>
 
-    <string name="um_title_1">1. What is KrinikCam</string>
+    <string name="um_title_1">1. What is Grabcast</string>
     <string-array name="um_body_1">
-        <item>KrinikCam is an application for running live video broadcasts from a mobile device. In purpose it is close to programs such as OBS Studio, but it runs on a tablet or phone.</item>
+        <item>Grabcast is an application for running live video broadcasts from a mobile device. In purpose it is close to programs such as OBS Studio, but it runs on a tablet or phone.</item>
         <item>Image sources (cameras, images and others) are represented as layers that are stacked on top of each other and combined into a single frame.</item>
         <item>The resulting frame is simultaneously broadcast to the selected platform (for example, YouTube or Twitch) and shown in the preview window.</item>
     </string-array>
@@ -59,7 +59,7 @@
     <string name="um_title_7">7. Recording and broadcasting</string>
     <string-array name="um_body_7">
         <item>The “Go Live” button starts the broadcast to the selected platform over the RTMP protocol.</item>
-        <item>The Record and Photo buttons in the main menu save a video or a snapshot of the composed frame to the device gallery (DCIM/KrinikCam); recording and broadcasting are mutually exclusive.</item>
+        <item>The Record and Photo buttons in the main menu save a video or a snapshot of the composed frame to the device gallery (DCIM/Grabcast); recording and broadcasting are mutually exclusive.</item>
         <item>The output resolution is 1080p or 2160p; changing the resolution during an active broadcast is not available.</item>
         <item>The broadcast continues when the screen is turned off and when the application is minimized: a system foreground service is started for the duration of the broadcast, and a “LIVE” indicator with a stop button is shown in the notification area. The screen also does not turn off automatically during a broadcast.</item>
         <item>To show the broadcast indicator, the application requests permission to display notifications (Android 13 and newer).</item>
@@ -87,7 +87,7 @@
     <string name="um_title_9">9. Settings and the developer section</string>
     <string-array name="um_body_9">
         <item>The settings section includes platform selection, camera and microphone permissions, this manual and information about the application.</item>
-        <item>The hidden “Developer” section is opened by a long press on the “KrinikCam” row in the application information.</item>
+        <item>The hidden “Developer” section is opened by a long press on the “Grabcast” row in the application information.</item>
         <item>It contains a virtual camera (for testing without hardware), diagnostic tools and a log file sharing function.</item>
     </string-array>
 

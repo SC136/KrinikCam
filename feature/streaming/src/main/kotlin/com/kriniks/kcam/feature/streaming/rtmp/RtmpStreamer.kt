@@ -1733,7 +1733,7 @@ class RtmpStreamer @Inject constructor(
                 val values = ContentValues().apply {
                     put(MediaStore.Video.Media.DISPLAY_NAME, src.name)
                     put(MediaStore.Video.Media.MIME_TYPE, "video/mp4")
-                    put(MediaStore.Video.Media.RELATIVE_PATH, "DCIM/KrinikCam")
+                    put(MediaStore.Video.Media.RELATIVE_PATH, "DCIM/Grabcast")
                     put(MediaStore.Video.Media.IS_PENDING, 1) // hide until the copy finishes
                 }
                 val resolver = context.contentResolver
@@ -1747,7 +1747,7 @@ class RtmpStreamer @Inject constructor(
                 values.clear()
                 values.put(MediaStore.Video.Media.IS_PENDING, 0) // publish (make visible)
                 resolver.update(uri, values, null, null)
-                KLog.i(TAG, "publishToDcim: → DCIM/KrinikCam/${src.name} ($uri)")
+                KLog.i(TAG, "publishToDcim: → DCIM/Grabcast/${src.name} ($uri)")
             } catch (e: Exception) {
                 KLog.e(TAG, "publishToDcim failed", e)
             }
@@ -1770,11 +1770,11 @@ class RtmpStreamer @Inject constructor(
     private fun publishPhotoToDcim(bmp: Bitmap) {
         scope.launch(Dispatchers.IO) {
             try {
-                val name = "krinikcam_photo_${System.currentTimeMillis()}.jpg"
+                val name = "grabcast_photo_${System.currentTimeMillis()}.jpg"
                 val values = ContentValues().apply {
                     put(MediaStore.Images.Media.DISPLAY_NAME, name)
                     put(MediaStore.Images.Media.MIME_TYPE, "image/jpeg")
-                    put(MediaStore.Images.Media.RELATIVE_PATH, "DCIM/KrinikCam")
+                    put(MediaStore.Images.Media.RELATIVE_PATH, "DCIM/Grabcast")
                     put(MediaStore.Images.Media.IS_PENDING, 1) // скрыть до завершения записи
                 }
                 val resolver = context.contentResolver
@@ -1785,7 +1785,7 @@ class RtmpStreamer @Inject constructor(
                 values.clear()
                 values.put(MediaStore.Images.Media.IS_PENDING, 0) // опубликовать
                 resolver.update(uri, values, null, null)
-                KLog.i(TAG, "capturePhoto: → DCIM/KrinikCam/$name ($uri)")
+                KLog.i(TAG, "capturePhoto: → DCIM/Grabcast/$name ($uri)")
             } catch (e: Exception) {
                 KLog.e(TAG, "publishPhotoToDcim failed", e)
             } finally {
@@ -1803,7 +1803,7 @@ class RtmpStreamer @Inject constructor(
      * distortion deterministically — no real YouTube / no Krinik needed.
      *
      * File goes to the app's external files dir (adb-pullable):
-     *   /sdcard/Android/data/<pkg>/files/rec/krinikcam_rec_<ts>.mp4
+     *   /sdcard/Android/data/<pkg>/files/rec/grabcast_rec_<ts>.mp4
      * Returns the path, or null on failure.
      *
      * Camera dropout mid-record is now HARMLESS (Phase 3): no source swap happens, the compositor
@@ -1819,7 +1819,7 @@ class RtmpStreamer @Inject constructor(
             return null
         }
         val dir = File(context.getExternalFilesDir(null), "rec").apply { mkdirs() }
-        val path = File(dir, "krinikcam_rec_${System.currentTimeMillis()}.mp4").absolutePath
+        val path = File(dir, "grabcast_rec_${System.currentTimeMillis()}.mp4").absolutePath
 
         isStreamSetupInProgress = true
         try {
