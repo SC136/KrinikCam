@@ -482,9 +482,7 @@ KrinikCam — Android-приложение (Kotlin, Compose) для Mikalai Kryv
 
 ## Текущее состояние
 
-Единственный источник правды о состоянии — **`STATUS.md`** (живой срез: где мы, что ждёт Криника,
-открытые баги, с чего продолжить). Здесь состояние НЕ дублируем (DRY — копии разъезжаются).
-Дорожная карта фаз — `MASTER_PLAN.md` §7. Летопись сессий — `PROJECT_HISTORY.md` (append-only; в обязательный минимум чтения НЕ входит — открывай под археологию).
+Текущие задачи и открытые баги — в `STATUS.md`, карта фаз — в §7 `MASTER_PLAN.md`. Историю в `PROJECT_HISTORY.md` открывай только для разбора прошлых решений.
 
 ---
 
@@ -1032,7 +1030,7 @@ CMD-receiver — **DEBUG-only** (`BuildConfig.DEBUG`), action `com.kriniks.kcam.
 
 ## Фреймворк KAIF (Idea 30) — рабочая методология проекта
 
-Проект обвязан **KAIF 2.11-rc2** (Krinik AI Framework, https://github.com/MikalaiKryvusha/KAIF) —
+Проект обвязан **KAIF 2.11** (Krinik AI Framework, https://github.com/MikalaiKryvusha/KAIF) —
 методологией, которая родилась в этом проекте. Сводка
 развёртывания — `KAIF_FRAMEWORK.md`; маркер — `.kaif/kaif.json`; справочник механики — `.kaif/KAIF_REFERENCE.md` (§17
 «Why the canon says so» — откуда каждое правило); ручки — `node .kaif/kaif-core.mjs <help|check|diff|stale-claims|

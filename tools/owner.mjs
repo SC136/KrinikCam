@@ -83,8 +83,6 @@ const CONFIG_FILE = path.join(ROOT, 'tools', 'owner.config.json');
 const DEFAULTS = {
   owner: 'Криник',
   voice: 'Milena',              // ступень 2 лестницы голоса — системный синтезатор (откат)
-  neuralVoice: true,            // ступень 1 — локальный нейроголос Silero, если тракт на месте
-  neuralSpeaker: 'baya',        // голос нейротракта; выбор голоса — вкус владельца, не агента
   soundFile: null,          // null = синтезированные три писка; путь = проиграть этот файл вместо них
   quietHours: { from: '23:00', to: '09:00' },
   port: 8787,
@@ -1207,18 +1205,20 @@ function soundPlayer(file) {
 
 /**
  * ЛЕСТНИЦА ГОЛОСА (решение Криника, interview_017 В3=б):
- *   1. ЛОКАЛЬНЫЙ НЕЙРОГОЛОС — Silero v4_ru, офлайн, на процессоре (`tools/owner-voice/`);
+ *   1. ЕДИНЫЙ ГОЛОСОВОЙ ДВИЖОК машины — say.py (Silero eugene + Glass), один на все проекты Криника;
  *   2. системный синтезатор — если тракта нет, он сломан или ему нечего сказать;
  *   3. только звук — если и системного нет.
  * Тракт зовётся КОМАНДОЙ и живёт отдельно (venv + модель ~38 МБ, оба gitignored): инструмент не
  * тащит в репозиторий чужие байты и честно работает без них.
  */
-const NEURAL = {
-  python: path.join(ROOT, 'tools', 'owner-voice', 'venv', 'bin', 'python'),
-  script: path.join(ROOT, 'tools', 'owner-voice', 'speak.py'),
-  model: path.join(ROOT, 'tools', 'owner-voice', 'model', 'v4_ru.pt'),
+// Since 2026-12-11 21:52 the machine has ONE voice engine for all of Krinik's projects, with one set of rules:
+// D:/work/_devtools/silero_tts/say.py (Silero eugene + Glass in one file; rules — VOICE_RULES.md there).
+// The project's own Silero v4 «baya» tract (tools/owner-voice/) is removed. [NOT-TESTED]
+const ENGINE = {
+  python: 'D:/work/_devtools/silero_tts/venv/Scripts/python.exe',
+  script: 'D:/work/_devtools/silero_tts/say.py',
 };
-const neuralReady = () => Object.values(NEURAL).every((p) => fs.existsSync(p));
+const engineReady = () => Object.values(ENGINE).every((p) => fs.existsSync(p));
 
 /** Синтезатор речи для текущей ОС. Текст едет ФАЙЛОМ — кириллица в argv молча портится. */
 function voiceCommand(file, cfg) {
@@ -1253,33 +1253,29 @@ function signal(cfg, text, { force = false } = {}) {
     } catch { done(); }
   };
 
+  const sharedVoice = engineReady() || fs.existsSync(path.join(path.dirname(ENGINE.script), 'VOICE_RULES.md'))
+    || /silero_tts[\\/]+say\.py/i.test(process.env.KAIF_VOICE_FILE_TOOL || '');
   const sayStep = () => {
     if (!cfg.say) return cleanup();
     const f = path.join(tmpDir, 'say.txt');
     fs.writeFileSync(f, text, 'utf8');                       // текст ФАЙЛОМ, не аргументом
 
-    // Ступень 2 лестницы — системный синтезатор. Он же ОТКАТ для ступени 1.
-    const systemVoice = () => { const v = voiceCommand(f, cfg); fire(v.cmd, v.args, cleanup); };
-
-    // Ступень 1 — локальный нейроголос. Синтез идёт в файл (3–4 с на CPU) и НИЧЕГО не держит:
-    // страница давно на экране, писки уже отзвучали. Любая осечка тракта = откат, а не тишина.
-    if (cfg.neuralVoice !== false && neuralReady()) {
-      const wav = path.join(tmpDir, 'voice.wav');
-      try {
-        const p = spawn(NEURAL.python, [NEURAL.script, '--in', f, '--out', wav,
-          '--speaker', cfg.neuralSpeaker || 'baya'], { stdio: 'ignore', detached: true });
-        p.on('error', systemVoice);
-        p.on('close', (code) => {
-          if (code === 0 && fs.existsSync(wav)) { const s = soundPlayer(wav); return fire(s.cmd, s.args, cleanup); }
-          if (code === 2) return cleanup();                  // говорить нечего — это не ошибка
-          console.log('🗣  нейроголос не отозвался — зову системным синтезатором');
-          systemVoice();
-        });
-        p.unref();
-        return;
-      } catch { /* провалимся в системный */ }
+    if (!sharedVoice) {
+      const v = voiceCommand(f, cfg);
+      return fire(v.cmd, v.args, cleanup);
     }
-    systemVoice();
+    // VOICE_RULES.md forbids switching to a system voice on this machine.
+    const failed = (reason) => console.warn('KrinikCam: сбой голосового вызова через say.py', reason);
+    try {
+      const p = spawn(ENGINE.python, ['-I', ENGINE.script, '--file', f], { stdio: 'ignore', detached: true, windowsHide: true });
+      let error;
+      p.once('error', (e) => { error = e; });
+      p.once('close', (code, signal) => {
+        if (error || code !== 0) failed(error?.message ?? signal ?? code);
+        cleanup();
+      });
+      p.unref();
+    } catch (e) { failed(e.message); cleanup(); }
   };
 
   // Нотификацию шлём сразу и параллельно: она мгновенная, ни от чего не зависит и НИКОГДА не
@@ -1290,6 +1286,9 @@ function signal(cfg, text, { force = false } = {}) {
     fs.writeFileSync(scpt, `display notification "${safe}" with title "KrinikCam" subtitle "агент ждёт решения"\n`, 'utf8');
     fire('osascript', [scpt], () => {});
   }
+
+  // Единый движок машины играет свой Glass перед голосом: писки не нужны.
+  if (sharedVoice) { sayStep(); return { quiet: false }; }
 
   // ЗВУК первым и всегда: либо явно заданный файл, либо наши три писка.
   const soundFile = cfg.soundFile && fs.existsSync(cfg.soundFile)
